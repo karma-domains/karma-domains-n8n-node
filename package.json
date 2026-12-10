@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-karma-domains",
+  "version": "0.1.0",
+  "description": "n8n community node for the Karma.Domains Public API: domain report search, live SEO checkers, batch tasks, webhook subscriptions",
+  "keywords": [
+    "n8n-community-node-package",
+    "karma-domains",
+    "domains",
+    "expired-domains",
+    "auctions",
+    "seo",
+    "whois"
+  ],
+  "license": "MIT",
+  "homepage": "https://karma.domains",
+  "author": {
+    "name": "Karma.Domains",
+    "email": "hello@karma.domains"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karma-domains/karma-domains-n8n-node.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/KarmaDomainsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/KarmaDomains/KarmaDomains.node.js",
+      "dist/nodes/KarmaDomains/KarmaDomainsTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "prettier": "^3.3.3",
+    "typescript": "~5.6.3"
+  }
+}
